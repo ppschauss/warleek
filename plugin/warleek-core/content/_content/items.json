@@ -938,17 +938,19 @@
         "typ": "fahrzeug",
         "quellen": [
             "Öffentliche Community-Datenbanken und Wikis zu WARDOGS (Stand September 2026)",
-            "Steam-Patch-Notes „WARDOGS | Season 02 Patch Notes“ von BULKHEAD, 14.10.2026"
+            "Steam-Patch-Notes „WARDOGS | Season 02 Patch Notes“ von BULKHEAD, 14.10.2026",
+            "Steam-Ankündigung „WARDOGS | Minor Patch 0.3.3“ von BULKHEAD, 10.12.2026"
         ],
-        "geprueft": "nein – Werte aus den Season-2-Patch-Notes vom 14.10.2026, von uns nicht im Spiel nachgeprüft",
-        "text": "Der **Z20 Lakota [Miniguns]** kostet einmalig {freischaltkosten} Freischaltgebühr, danach rund {preis} pro Stück, und wird {freischaltung} freigeschaltet. Wie der normale [Z20 Lakota](/datenbank/wardogs-z20-lakota/), zusätzlich mit Miniguns.\n\nDas Besondere: **Der Pilot schießt nicht selbst** – die Waffen bedienen Mitspieler. Damit ist das eine Maschine für Gruppen, kein Einzelwerkzeug. Transport, der sich beim Absetzen selbst deckt, ist genau dann etwas wert, wenn zwei Leute an den Türen sitzen.\n\nDer Preis ist der Haken. {preis} pro Stück sind {aufpreis:wardogs-z20-lakota} mehr als der unbewaffnete Lakota, dazu {freischaltkosten} Gebühr bei {freischaltung}. Für die meisten Teams ist das die teuerste Art, einen Transport zu fliegen.\n\nEin Leak nennt für Season 4 eine Verschiebung auf Pilot 8 – unbestätigt, geprüft in [Wardogs Season 4](/guides/wardogs-season-4/).",
+        "geprueft": "nein – Preis aus Patch 0.3.3 vom 10.12.2026, übrige Werte aus den Season-2-Patch-Notes, von uns nicht im Spiel nachgeprüft",
+        "text": "Der **Z20 Lakota [Miniguns]** kostet einmalig {freischaltkosten} Freischaltgebühr, danach rund {preis} pro Stück, und wird {freischaltung} freigeschaltet. Wie der normale [Z20 Lakota](/datenbank/wardogs-z20-lakota/), zusätzlich mit Miniguns.\n\nDas Besondere: **Der Pilot schießt nicht selbst** – die Waffen bedienen Mitspieler. Damit ist das eine Maschine für Gruppen, kein Einzelwerkzeug. Transport, der sich beim Absetzen selbst deckt, ist genau dann etwas wert, wenn zwei Leute an den Türen sitzen.\n\nDer Preis ist der Haken. {preis} pro Stück sind {aufpreis:wardogs-z20-lakota} mehr als der unbewaffnete Lakota, dazu {freischaltkosten} Gebühr bei {freischaltung}. Für die meisten Teams ist das die teuerste Art, einen Transport zu fliegen.\n\n**Patch 0.3.3 hat den Preis von $15.000 gesenkt.** BULKHEAD schreibt dazu offen, das löse nicht das eigentliche Problem – dass der wendigere [AH-6M [Miniguns]](/datenbank/wardogs-ah-6m-miniguns/) ihm vorgezogen wird – sei aber ein Zeichen, bis längerfristige Inhalte für Piloten kommen.\n\nEin Leak nennt für Season 4 eine Verschiebung auf Pilot 8 – unbestätigt, geprüft in [Wardogs Season 4](/guides/wardogs-season-4/).",
         "felder": {
-            "preis": "15000",
+            "preis": "12000",
             "freischaltung": "Pilot 25",
             "freischaltkosten": "85000",
             "sitze": "13",
             "tempo": "445",
-            "rolle": "Transporthelikopter mit Bewaffnung"
+            "rolle": "Transporthelikopter mit Bewaffnung",
+            "hinweis": "Patch 0.3.3 vom 10.12.2026: Preis von $15.000 gesenkt"
         },
         "gruppe": "helikopter",
         "fragen": [

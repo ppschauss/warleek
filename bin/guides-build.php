@@ -162,6 +162,11 @@ foreach ( $files as $file ) {
 		}
 	}
 
+	// Bildnachweis: `bildquelle:` gilt für das Titelbild und alle Bilder im Text
+	// dieser Datei. Standbilder aus einem Entwickler-Video brauchen eine Quelle
+	// unter dem Bild, Pressekit-Bilder haben sie schon aus items-media.php.
+	$bildquelle = trim( (string) ( $meta['bildquelle'] ?? '' ) );
+
 	// Bilder aus dem Fließtext: `![Alt](schluessel)` – Datei muss in content-src/guides/img/ liegen.
 	if ( preg_match_all( '#<img src="([^"/:.]+)" alt="([^"]*)">#', $guide['html'], $inline, PREG_SET_ORDER ) ) {
 		foreach ( $inline as $hit ) {
@@ -172,11 +177,12 @@ foreach ( $files as $file ) {
 				if ( file_exists( "$src/img/$key.$endung" ) ) { $datei = "$key.$endung"; break; }
 			}
 			if ( ! $datei ) {
-				fwrite( STDERR, "! $slug: Textbild fehlt (content-src/guides/img/$key.webp)\n" ); $warn++; continue;
+				fwrite( STDERR, "! $slug: Textbild fehlt (content-src/$art/img/$key.webp)\n" ); $warn++; continue;
 			}
 			if ( '' === trim( $alt ) ) { fwrite( STDERR, "! $slug: Textbild $key ohne Alt-Text\n" ); $warn++; }
 			if ( ! $dry ) { copy( "$src/img/$datei", "$imgdir/$datei" ); }
 			$mani[ $datei ] = array( 'alt' => $alt, 'use' => $key, 'size' => filesize( "$src/img/$datei" ) );
+			if ( '' !== $bildquelle ) { $mani[ $datei ]['credit'] = $bildquelle; }
 		}
 	}
 
@@ -190,6 +196,7 @@ foreach ( $files as $file ) {
 			$alt = trim( (string) ( $meta['image_alt'] ?? '' ) );
 			if ( '' === $alt ) { fwrite( STDERR, "! $slug: image_alt fehlt\n" ); $warn++; $alt = $guide['title']; }
 			$mani[ $datei ] = array( 'alt' => $alt, 'use' => $guide['image'], 'size' => filesize( $pfad ) );
+			if ( '' !== $bildquelle ) { $mani[ $datei ]['credit'] = $bildquelle; }
 		}
 	}
 

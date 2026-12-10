@@ -98,6 +98,7 @@ BELEGTE_AENDERUNGEN = {
     "wardogs-ghillie-anzug-tot":  "Season 2: Level 27 → 41 (season-2-progression)",
     "wardogs-ah-6m-miniguns":     "Season 2: Pilot 4 → 8, Gebühr $50.000 → $125.000 (season-2-progression)",
     "wardogs-havoc":              "Season 2: Gebühr → $650.000 (season-2-progression)",
+    "wardogs-z20-lakota-miniguns": "Patch 0.3.3 vom 10.12.2026: Preis $15.000 → $12.000 (Eintragshinweis)",
     "wardogs-l2a6":               "Season 3: Driver 35 → 50 (season-3-nerfs-buffs)",
     "wardogs-t-72":               "Season 3: Driver 20 → 35 (season-3-nerfs-buffs)",
     "wardogs-amr-50":             "Season 3: Recon 35 → 41 (Eintragshinweis)",

@@ -31,6 +31,8 @@ Das Besondere: **Der Pilot schießt nicht selbst** – die Waffen bedienen Mitsp
 
 Der Preis ist der Haken. {preis} pro Stück sind {aufpreis:wardogs-z20-lakota} mehr als der unbewaffnete Lakota, dazu {freischaltkosten} Gebühr bei {freischaltung}. Für die meisten Teams ist das die teuerste Art, einen Transport zu fliegen.
 
+**Patch 0.3.3 hat den Preis von $15.000 gesenkt.** BULKHEAD schreibt dazu offen, das löse nicht das eigentliche Problem – dass der wendigere [AH-6M [Miniguns]](/datenbank/wardogs-ah-6m-miniguns/) ihm vorgezogen wird – sei aber ein Zeichen, bis längerfristige Inhalte für Piloten kommen.
+
 Ein Leak nennt für Season 4 eine Verschiebung auf Pilot 8 – unbestätigt, geprüft in [Wardogs Season 4](/guides/wardogs-season-4/).
 
 ### Lohnt sich der Z20 Lakota [Miniguns] in Wardogs?

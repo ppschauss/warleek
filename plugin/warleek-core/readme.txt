@@ -4,7 +4,7 @@ Tags: guides, gaming, steam, patch notes
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 2.44.0
+Stable tag: 2.45.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,14 @@ Bestehende Patch Notes bleiben unverändert, im Backend erscheint ein Hinweis, u
 Nein. Ohne SEO-Plugin liefert Warleek Core Titles, Descriptions, Open Graph und Dublin Core selbst.
 
 == Changelog ==
+
+= 2.45.0 =
+* **Sechs Beitraege zum Ausblick auf 2027.** BULKHEAD hat am 10.12.2026 ein Video zu den Plaenen fuer 2027 veroeffentlicht: doppelt so viele Waffen, neue Fahrzeuge einschliesslich Jets, ein Nachtmodus und eine neue Karte. Ein grosser Beitrag arbeitet das Ganze ab, fuenf kleinere gehen in die Tiefe (Nachtmodus, Jets, Waffen, Karte, Content-Flaute vor Season 4). Alle sofort veroeffentlicht, neue Kategorie „neuigkeiten".
+* **17 Standbilder aus dem Video.** Von 143 Sekunden sind 37 reine Bildstrecke ohne ein Wort – dort steht das Meiste. Belege im Bild: Nachtsicht mit ueberstrahlendem Rotpunktvisier, zwei Jets mit Cockpit-Anzeige „GEAR UP / THR 100%", ein Referenzblatt mit der Ueberschrift „SCAR-L MK 16 MOD 0", ein Kartenentwurf mit Begrenzungsring.
+* Neues Werkzeug `bin/video-standbild.py` bringt Einzelbilder aus einem Video ins Hausformat (1024x576 WebP).
+* **Neuer Kopfblock-Schluessel `bildquelle:`** – gilt fuer Titelbild und Textbilder derselben Datei und landet als Credit am Medium. Fremdes Material braucht einen Nachweis unter dem Bild.
+* **Z20 Lakota [Miniguns] kostet jetzt $12.000** statt $15.000 (Patch 0.3.3 vom 10.12.2026). Da die Preise ueber Platzhalter aufgeloest werden, aendert sich die Zahl in allen Texten mit, und der Eintrag bekommt das Siegel „Zuletzt korrigiert am".
+* Die Fehlermeldung fuer fehlende Textbilder nannte immer `content-src/guides/img/`, auch wenn der Blog gebaut wurde.
 
 = 2.44.0 =
 * **13 neue Bilder, 11 davon für die Munition.** Freigestellte Spielsymbole – Munitionsschachteln für alle elf Kaliber, dazu Pilotenhelm und Panzerhaube. Damit sinkt die Zahl der Einträge ohne Bild von 27 auf 16; für die restlichen 16 hat auch keine uns bekannte Quelle eines.
