@@ -92,3 +92,8 @@ printf '%s\n' "$NOTES" > dist/notes.md
 gh release create "$TAG" --repo "$REPO" --title "Warleek $VERSION" --notes-file dist/notes.md \
   "dist/warleek-core-$VERSION.zip" "dist/warleek-theme-$THEME_CSS.zip" dist/warleek-update.json
 echo "✓ Veröffentlicht: https://github.com/$REPO/releases/tag/$TAG"
+
+# Die Live-Seite sofort anstoßen, statt auf den nächsten Update-Lauf zu warten.
+# Ist die Fernauslösung nicht eingerichtet, sagt das Skript das und endet mit 0 –
+# eine fertige Veröffentlichung soll daran nicht scheitern.
+bin/deploy-ausloesen.sh "$VERSION"

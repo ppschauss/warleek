@@ -64,6 +64,58 @@ ein Klick installiert sie. Kein ZIP-Upload mehr nötig. Inhalte bleiben dabei un
 
 Manuell prüfen: *Warleek → Installation → Jetzt nach Updates suchen*.
 
+## Fernauslösung: ganz ohne Klick (ab 2.46.0)
+
+Ein Klick ist einer zu viel, wenn eine Nachricht raus muss. Ab 2.46.0 ruft der
+Build-Rechner die Live-Seite direkt an, und die holt sich Update **und** Inhalte selbst.
+
+**Einmalig einrichten – drei Schritte:**
+
+1. *Warleek → Installation → Fernauslösung → **Schlüssel erzeugen***.
+   Der Schlüssel erscheint genau einmal. Kopieren.
+2. Den Schlüssel in die `wp-config.php` schreiben – dort liegt er sicherer als in der
+   Datenbank und überlebt jeden Datenbank-Abzug:
+
+   ```php
+   define( 'WARLEEK_DEPLOY_KEY', '…' );
+   ```
+
+   Danach im Backend auf *Abschalten* klicken; die Konstante hat Vorrang.
+3. Denselben Schlüssel dort hinterlegen, wo veröffentlicht wird – **nie im Repository**:
+
+   ```bash
+   mkdir -p ~/.warleek && cat > ~/.warleek/deploy <<'EOF'
+   URL=https://warleek.de/wp-json/warleek/v1/deploy
+   KEY=…
+   EOF
+   chmod 600 ~/.warleek/deploy
+   ```
+
+   Zusätzlich als GitHub-Secrets `WARLEEK_DEPLOY_URL` und `WARLEEK_DEPLOY_KEY`
+   (Settings → Secrets and variables → Actions). Dann greift die Fernauslösung auch,
+   wenn ein Release über die GitHub-Oberfläche angelegt wird.
+
+Ab dann genügt `bin/release.sh --publish`. Das Skript veröffentlicht und stößt die Seite
+sofort an; ein Durchlauf dauert typisch unter einer Minute.
+
+**Was dabei läuft:** Update einspielen, dann Bilder, Seiten, Guides, Datenbank, Partner,
+Autoren, Navigation, Blog – jeweils ohne `force`, Backend-Änderungen bleiben also stehen.
+
+**Was nicht läuft:** „Alte Seiten zurückziehen". Der Schritt löscht und leitet um und
+bleibt bewusst Handarbeit.
+
+**Warum mehrere Aufrufe?** Das Plugin aktualisiert sich selbst – nach dem Einspielen
+liegen neue Dateien auf der Platte, im Speicher läuft noch der alte Code. Der Lauf endet
+deshalb an dieser Stelle und wird vom nächsten Aufruf fortgesetzt. Dasselbe gilt fürs
+Zeitbudget: Shared Hosting bricht lange Anfragen ab, also arbeitet jeder Aufruf höchstens
+20 Sekunden und merkt sich, wo er stehen geblieben ist. `bin/deploy-ausloesen.sh` erledigt
+die Schleife.
+
+**Auf dem Server selbst** geht dasselbe ohne Endpunkt: `wp warleek deploy`.
+
+**Prüfen, ob es lief:** *Warleek → Installation → Fernauslösung* listet die letzten
+acht Läufe mit Dauer, Version und Fehlern.
+
 ## Nach dem Deploy – Pflicht
 
 - **SSL** im KAS aktivieren (Let's Encrypt), danach

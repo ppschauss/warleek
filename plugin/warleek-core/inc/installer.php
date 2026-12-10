@@ -1904,6 +1904,14 @@ function warleek_render_install_tab() {
 	<p id="wl-fertig" hidden><strong>Durchlauf beendet.</strong>
 		<a href="<?php echo esc_url( admin_url( 'admin.php?page=warleek' ) ); ?>">Seite neu laden</a>, um Status und Zählwerte zu aktualisieren.</p>
 
+	<?php
+	/**
+	 * Platz für Abschnitte, die nach der Schrittliste stehen sollen.
+	 * `inc/deploy.php` haengt hier die Fernausloesung ein.
+	 */
+	do_action( 'warleek_installer_nach_schritten' );
+	?>
+
 	<div class="wl-next">
 		<strong>Danach noch von Hand:</strong>
 		<ol>

@@ -1,0 +1,33 @@
+# Warleek — nach einer Veröffentlichung die Live-Seite anstoßen.
+#
+# Zweite Leitung neben `bin/release.sh`: Die greift nur, wenn vom Build-Rechner
+# aus veröffentlicht wird. Dieser Ablauf greift immer, auch wenn ein Release von
+# Hand über die GitHub-Oberfläche angelegt wird.
+#
+# Einmalig einzurichten unter Settings → Secrets and variables → Actions:
+#   Secret  WARLEEK_DEPLOY_KEY  — derselbe Schlüssel wie in der wp-config.php
+#   Secret  WARLEEK_DEPLOY_URL  — https://warleek.de/wp-json/warleek/v1/deploy
+name: Live-Seite anstoßen
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, die hinterher stehen soll (leer = neueste)'
+        required: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fernauslösung
+        env:
+          WARLEEK_DEPLOY_URL: ${{ secrets.WARLEEK_DEPLOY_URL }}
+          WARLEEK_DEPLOY_KEY: ${{ secrets.WARLEEK_DEPLOY_KEY }}
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          [ -z "$VERSION" ] && VERSION="${GITHUB_REF_NAME#v}"
+          bin/deploy-ausloesen.sh "$VERSION"

@@ -4,7 +4,7 @@ Tags: guides, gaming, steam, patch notes
 Requires at least: 6.6
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 2.45.0
+Stable tag: 2.46.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,15 @@ Bestehende Patch Notes bleiben unverändert, im Backend erscheint ein Hinweis, u
 Nein. Ohne SEO-Plugin liefert Warleek Core Titles, Descriptions, Open Graph und Dublin Core selbst.
 
 == Changelog ==
+
+= 2.46.0 =
+* **Fernausloesung: Veroeffentlichen reicht.** Neuer Endpunkt `POST /wp-json/warleek/v1/deploy`. Der Build-Rechner ruft die Seite nach jeder Veroeffentlichung an, die Seite holt sich Update und Inhalte selbst. Kein ZIP, kein Klick, keine Wartezeit auf den naechsten Update-Lauf. Einrichtung: *Warleek -> Installation -> Fernausloesung*, Anleitung in README-Deploy.md.
+* Automatisch laufen nur unschaedliche Schritte und **nie mit „Inhalte ueberschreiben"**: Bilder, Seiten, Guides, Datenbank, Partner, Autoren, Navigation, Blog. **„Alte Seiten zurueckziehen" laeuft nie automatisch** – der Schritt loescht und leitet um und bleibt Handarbeit.
+* Der Schluessel wird nie im Klartext gespeichert. Konstante `WARLEEK_DEPLOY_KEY` in der wp-config.php hat Vorrang, sonst liegt in der Datenbank nur ein Hash. Das Backend zeigt ihn genau einmal.
+* Ein Lauf arbeitet in mehreren Aufrufen: Nach dem Selbst-Update liegt neuer Code auf der Platte, waehrend im Speicher noch der alte laeuft – der Lauf endet dort und wird fortgesetzt. Ebenso bei 20 Sekunden Zeitbudget, damit Shared Hosting nicht mitten im Schritt abbricht.
+* Neu auf der Kommandozeile: `wp warleek deploy` macht dasselbe direkt auf dem Server.
+* Neu im Backend: Abschnitt „Fernausloesung" auf der Installationsseite mit Schluesselverwaltung und den letzten acht Laeufen samt Fehlern.
+* Neu im Repository: `bin/deploy-ausloesen.sh` (von `bin/release.sh --publish` aufgerufen) und `.github/workflows/deploy.yml` als zweite Leitung.
 
 = 2.45.0 =
 * **Sechs Beitraege zum Ausblick auf 2027.** BULKHEAD hat am 10.12.2026 ein Video zu den Plaenen fuer 2027 veroeffentlicht: doppelt so viele Waffen, neue Fahrzeuge einschliesslich Jets, ein Nachtmodus und eine neue Karte. Ein grosser Beitrag arbeitet das Ganze ab, fuenf kleinere gehen in die Tiefe (Nachtmodus, Jets, Waffen, Karte, Content-Flaute vor Season 4). Alle sofort veroeffentlicht, neue Kategorie „neuigkeiten".

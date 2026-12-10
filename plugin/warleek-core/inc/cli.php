@@ -265,6 +265,44 @@ class Warleek_Core_CLI {
 		WP_CLI::success( 'Gepostet: ' . $res['url'] );
 	}
 
+	/**
+	 * Update einspielen und Inhalte nachziehen – dasselbe, was die Fernausloesung tut.
+	 *
+	 * Nuetzlich auf dem Server selbst, wenn man den Endpunkt nicht bemuehen will:
+	 * ein Aufruf, und der Befehl ruft sich so lange selbst weiter, bis nichts mehr offen ist.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--version=<version>]
+	 * : Version, die hinterher stehen soll. Ist sie schon da, entfaellt das Update.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp warleek deploy
+	 *     wp warleek deploy --version=2.46.0
+	 */
+	public function deploy( $args, $assoc ) {
+		if ( ! function_exists( 'warleek_deploy_lauf' ) ) {
+			WP_CLI::error( 'Modul deploy fehlt.' );
+		}
+		$erwartet = (string) ( $assoc['version'] ?? '' );
+		$neu      = true;
+		for ( $runde = 1; $runde <= 20; $runde++ ) {
+			$res = warleek_deploy_lauf( $erwartet, $neu );
+			$neu = false;
+			foreach ( (array) $res['getan'] as $z ) {
+				$zeile = sprintf( '%-10s %s', $z['phase'], $z['msg'] );
+				if ( empty( $z['ok'] ) ) { WP_CLI::warning( $zeile ); } else { WP_CLI::log( '  ' . $zeile ); }
+			}
+			if ( ! empty( $res['fertig'] ) ) {
+				WP_CLI::success( 'Fertig auf Version ' . $res['version'] . '.' );
+				return;
+			}
+			WP_CLI::log( '… ' . $res['meldung'] );
+		}
+		WP_CLI::error( 'Nach 20 Runden immer noch nicht fertig – das sieht nach einer Schleife aus.' );
+	}
+
 	public function status( $args, $assoc ) {
 		$rows = array();
 		foreach ( warleek_install_status() as $s ) {
